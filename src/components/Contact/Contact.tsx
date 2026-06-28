@@ -79,22 +79,31 @@ export const Contact: React.FC = () => {
     if (validate()) {
       setIsSubmitting(true);
       
-      // Simulate form submission to backend/service
+      const mailtoUri = `mailto:karthicknamasivayam07@gmail.com?subject=${encodeURIComponent(
+        formData.subject
+      )}&body=${encodeURIComponent(
+        `Hi Karthick,\n\nYou have received a new message from your portfolio contact form:\n\n` +
+        `Name: ${formData.name}\n` +
+        `Email: ${formData.email}\n` +
+        `Subject: ${formData.subject}\n\n` +
+        `Message:\n${formData.message}\n`
+      )}`;
+      
+      window.location.href = mailtoUri;
+      
+      setIsSubmitting(false);
+      setSubmitSuccess(true);
+      setFormData({
+        name: '',
+        email: '',
+        subject: '',
+        message: ''
+      });
+      
+      // Hide success message after 5 seconds
       setTimeout(() => {
-        setIsSubmitting(false);
-        setSubmitSuccess(true);
-        setFormData({
-          name: '',
-          email: '',
-          subject: '',
-          message: ''
-        });
-        
-        // Hide success message after 5 seconds
-        setTimeout(() => {
-          setSubmitSuccess(false);
-        }, 5000);
-      }, 1200);
+        setSubmitSuccess(false);
+      }, 5000);
     }
   };
 

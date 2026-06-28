@@ -45,16 +45,6 @@
   padding-left: var(--space-lg);
 }
 
-.timeline::before {
-  content: '';
-  position: absolute;
-  top: 6px;
-  left: 5px;
-  width: 2px;
-  height: calc(100% - 12px);
-  background-color: var(--border-color);
-}
-
 .timelineItem {
   position: relative;
   padding-bottom: var(--space-2xl);
@@ -62,6 +52,27 @@
 
 .timelineItem:last-child {
   padding-bottom: 0;
+}
+
+/* Timeline vertical connector line centered with the dots */
+.timelineItem::after {
+  content: '';
+  position: absolute;
+  left: -17px;
+  top: 18px;
+  width: 2px;
+  height: 100%;
+  background-color: var(--accent-secondary);
+  z-index: 1;
+  transition: background-color var(--transition-fast);
+}
+
+.timelineItem:last-child::after {
+  display: none;
+}
+
+.timelineItem:hover::after {
+  background-color: var(--accent-secondary);
 }
 
 .timelineItem::before {

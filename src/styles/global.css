@@ -69,6 +69,7 @@ p {
   color: var(--text-secondary);
   margin-bottom: var(--space-md);
   max-width: 65ch; /* Comfortable reading length */
+  text-align: justify;
 }
 
 a {

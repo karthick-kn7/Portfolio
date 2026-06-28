@@ -33,6 +33,29 @@ export const Achievements: React.FC = () => {
   const [activeImage, setActiveImage] = useState<string | null>(null);
   const [showMore, setShowMore] = useState(false);
 
+  const handleToggle = () => {
+    if (showMore) {
+      const element = document.getElementById('achievements');
+      if (element) {
+        const offset = 80;
+        const bodyRect = document.body.getBoundingClientRect().top;
+        const elementRect = element.getBoundingClientRect().top;
+        const elementPosition = elementRect - bodyRect;
+        const offsetPosition = elementPosition - offset;
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth'
+        });
+      }
+      setTimeout(() => {
+        setShowMore(false);
+      }, 300);
+    } else {
+      setShowMore(true);
+    }
+  };
+
   const achievements: Achievement[] = [
     {
       id: 'dgct-debugging',
@@ -127,17 +150,6 @@ export const Achievements: React.FC = () => {
           ))}
         </div>
 
-        {/* Toggle Button for More Participations */}
-        <div className={styles.toggleWrapper}>
-          <button 
-            className={styles.moreBtn} 
-            onClick={() => setShowMore(!showMore)}
-            aria-expanded={showMore}
-          >
-            <span>{showMore ? 'Show Less' : 'More Participations...'}</span>
-          </button>
-        </div>
-
         {/* Expandable Participations Section */}
         {showMore && (
           <div className={styles.participationsSection}>
@@ -196,6 +208,17 @@ export const Achievements: React.FC = () => {
             </div>
           </div>
         )}
+
+        {/* Toggle Button for More Participations (Moved below content) */}
+        <div className={styles.toggleWrapper}>
+          <button 
+            className={styles.moreBtn} 
+            onClick={handleToggle}
+            aria-expanded={showMore}
+          >
+            <span>{showMore ? 'Show Less' : 'More Participations...'}</span>
+          </button>
+        </div>
       </div>
 
       {/* Lightbox / Zoom Dialog */}

@@ -5,7 +5,7 @@
   position: relative;
   overflow: hidden;
   padding-top: 120px;
-  padding-bottom: 80px;
+  padding-bottom: 120px;
 }
 
 .container {
@@ -13,7 +13,7 @@
   z-index: 2;
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
-  align-items: center;
+  align-items: start;
   gap: var(--space-2xl);
 }
 
@@ -21,6 +21,8 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  position: relative;
+  padding-bottom: 0;
 }
 
 .subtitle {
@@ -110,8 +112,10 @@
 /* F1 Glassy Quote Card Styling */
 .quoteBlock {
   display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
   justify-content: center;
-  align-items: center;
+  align-items: stretch;
   z-index: 2;
 }
 
@@ -275,10 +279,54 @@
   transform: scale(1.15) rotate(5deg);
 }
 
+.cardIntro {
+  animation: cardHoverIntro 3s ease-in-out forwards;
+}
+
+.driveIntro {
+  animation: driveLeftAndBack 3s ease-in-out forwards;
+}
+
+@keyframes cardHoverIntro {
+  0% {
+    transform: translateY(0);
+  }
+  15% {
+    transform: translateY(-4px);
+    border-color: var(--border-glass-card-hover);
+    box-shadow: var(--shadow-glass-card-hover);
+  }
+  85% {
+    transform: translateY(-4px);
+    border-color: var(--border-glass-card-hover);
+    box-shadow: var(--shadow-glass-card-hover);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseIcon {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+
+
 @media (max-width: 992px) {
   .container {
     grid-template-columns: 1fr;
     gap: var(--space-2xl);
+  }
+  
+  .introBlock {
+    padding-bottom: 0;
   }
   
   .quoteBlock {

@@ -4,6 +4,16 @@ import hamiltonHelmet from '../../assets/hamilton_helmet.jpg';
 import styles from './Hero.module.css';
 
 export const Hero: React.FC = () => {
+  const [animateQuote, setAnimateQuote] = React.useState(true);
+
+  React.useEffect(() => {
+    const timer = setTimeout(() => {
+      setAnimateQuote(false);
+    }, 3000);
+
+    return () => clearTimeout(timer);
+  }, []);
+
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
@@ -54,11 +64,12 @@ export const Hero: React.FC = () => {
 
         {/* Right Column: Glassy F1 quote card */}
         <div className={styles.quoteBlock}>
-          <div className={styles.quoteCard}>
+          {/* F1 Card */}
+          <div className={`${styles.quoteCard} ${animateQuote ? styles.cardIntro : ''}`}>
             <div className={styles.quoteHeader}>
               <span className={styles.quoteLabel}>Here's My favourite quote</span>
               <div className={styles.f1Track}>
-                <span className={styles.f1Emoji}>🏎️</span>
+                <span className={`${styles.f1Emoji} ${animateQuote ? styles.driveIntro : ''}`}>🏎️</span>
               </div>
             </div>
             <p className={styles.quoteText}>

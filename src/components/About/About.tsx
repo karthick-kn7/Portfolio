@@ -25,9 +25,9 @@ export const About: React.FC = () => {
   ];
 
   const hobbies = [
-    { name: 'Watching Formula 1', icon: '🏎️' },
-    { name: 'Listening to music', icon: '🎧' },
-    { name: 'Playing E-sports', icon: '🎮' }
+    { name: 'Watching Formula 1', icon: '🏎️', type: 'f1' },
+    { name: 'Listening to music', icon: '🎧', type: 'music' },
+    { name: 'Playing E-sports', icon: '🎮', type: 'game' }
   ];
 
   return (
@@ -100,7 +100,12 @@ export const About: React.FC = () => {
               </h3>
               <div className={styles.hobbiesGrid}>
                 {hobbies.map((hobby, index) => (
-                  <div key={index} className={styles.hobbyCard}>
+                  <div 
+                    key={index} 
+                    className={`${styles.hobbyCard} ${
+                      hobby.type === 'f1' ? styles.f1Card : hobby.type === 'music' ? styles.musicCard : styles.gameCard
+                    }`}
+                  >
                     <span className={styles.hobbyIcon}>{hobby.icon}</span>
                     <span className={styles.hobbyName}>{hobby.name}</span>
                   </div>

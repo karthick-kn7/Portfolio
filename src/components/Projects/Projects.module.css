@@ -6,102 +6,141 @@
   margin-bottom: var(--space-xl);
 }
 
-/* Asymmetric Grid */
+/* 2-Column Grid */
 .grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: var(--space-xl);
 }
 
+/* Image Card Container */
 .card {
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-color);
+  position: relative;
+  overflow: hidden;
+  height: 400px;
   border-radius: var(--radius-md);
-  padding: var(--space-xl);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
   display: flex;
   flex-direction: column;
-  cursor: pointer;
   transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  box-shadow: var(--shadow-sm);
 }
 
 .card:hover {
   border-color: var(--accent-secondary);
   transform: translateY(-4px);
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-lg);
 }
 
-/* Featured Card Asymmetry */
-.cardFeatured {
-  grid-column: span 2;
-  background-color: var(--bg-primary);
-  border-color: var(--text-light);
+/* Background Image Layer */
+.cardBg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  z-index: 1;
+  transition: transform var(--transition-slow);
 }
 
-[data-theme="dark"] .cardFeatured {
-  border-color: var(--accent-primary);
+.card:hover .cardBg {
+  transform: scale(1.08);
 }
 
-.cardFeatured .cardTitle {
-  font-size: 1.8rem;
+/* Dark Gradient Overlay for Readability */
+.cardOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(24, 34, 15, 0.25) 0%,
+    rgba(24, 34, 15, 0.82) 70%,
+    rgba(24, 34, 15, 0.95) 100%
+  );
+  z-index: 2;
+  transition: background var(--transition-normal);
 }
 
-.cardFeatured .cardDesc {
-  max-width: 80ch;
+.card:hover .cardOverlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(24, 34, 15, 0.15) 0%,
+    rgba(24, 34, 15, 0.72) 65%,
+    rgba(24, 34, 15, 0.9) 100%
+  );
+}
+
+/* Content Container sitting on top of overlay */
+.cardContent {
+  position: relative;
+  z-index: 3;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--space-xl);
+  color: #FFFFFF;
 }
 
 .cardHeader {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: var(--space-md);
+  margin-bottom: var(--space-sm);
 }
 
 .cardCategory {
   font-size: 0.75rem;
-  color: var(--accent-secondary);
+  color: #E7F5DC;
   font-weight: 600;
-  background-color: var(--accent-subtle);
-  padding: 0.15rem 0.5rem;
+  background-color: rgba(231, 245, 220, 0.22);
+  padding: 0.2rem 0.5rem;
   border-radius: var(--radius-sm);
+  backdrop-filter: blur(4px);
 }
 
 .cardTimeline {
   font-size: 0.8rem;
-  color: var(--text-muted);
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .cardTitle {
-  font-size: 1.3rem;
+  font-size: 1.35rem;
   font-weight: 700;
-  color: var(--text-primary);
+  color: #FFFFFF;
   margin-bottom: var(--space-2xs);
   line-height: 1.3;
 }
 
 .cardSubtitle {
   font-size: 0.95rem;
-  color: var(--text-muted);
+  color: #CFE1B9;
   font-weight: 500;
-  margin-bottom: var(--space-md);
+  margin-bottom: var(--space-sm);
 }
 
 .cardDesc {
-  font-size: 0.95rem;
-  color: var(--text-secondary);
-  line-height: 1.6;
-  margin-bottom: var(--space-lg);
-  flex-grow: 1;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.5;
+  margin-bottom: var(--space-md);
 }
 
 .cardFooter {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-top: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: var(--space-sm);
   flex-wrap: wrap;
   gap: var(--space-md);
-  margin-top: auto;
-  border-top: 1px solid var(--border-color);
-  padding-top: var(--space-md);
 }
 
 .tags {
@@ -114,26 +153,25 @@
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 500;
-  padding: 0.1rem 0.4rem;
-  background-color: var(--bg-primary);
-  border: 1px solid var(--border-color);
-  color: var(--text-muted);
+  padding: 0.15rem 0.4rem;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.9);
   border-radius: var(--radius-sm);
-}
-
-.cardFeatured .tag {
-  background-color: var(--bg-secondary);
 }
 
 .caseStudyLink {
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--accent-primary);
-  transition: transform var(--transition-fast);
+  color: #E7F5DC;
+  display: inline-flex;
+  align-items: center;
+  transition: color var(--transition-fast), transform var(--transition-fast);
 }
 
 .card:hover .caseStudyLink {
-  color: var(--accent-secondary);
+  color: #FFFFFF;
+  transform: translateX(4px);
 }
 
 @media (max-width: 768px) {
@@ -141,11 +179,11 @@
     grid-template-columns: 1fr;
   }
   
-  .cardFeatured {
-    grid-column: span 1;
+  .card {
+    height: 380px;
   }
   
-  .cardFeatured .cardTitle {
-    font-size: 1.3rem;
+  .cardContent {
+    padding: var(--space-lg);
   }
 }

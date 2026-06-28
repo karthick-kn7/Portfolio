@@ -107,16 +107,6 @@
   padding-left: var(--space-md);
 }
 
-.timeline::before {
-  content: '';
-  position: absolute;
-  top: 8px;
-  left: 3px;
-  width: 1px;
-  height: calc(100% - 16px);
-  background-color: var(--border-color);
-}
-
 .timelineItem {
   position: relative;
   padding-bottom: var(--space-lg);
@@ -124,6 +114,22 @@
 
 .timelineItem:last-child {
   padding-bottom: 0;
+}
+
+/* Timeline vertical connector line centered with the dots */
+.timelineItem::after {
+  content: '';
+  position: absolute;
+  left: -12px;
+  top: 16px;
+  width: 1px;
+  height: 100%;
+  background-color: var(--accent-secondary);
+  z-index: 1;
+}
+
+.timelineItem:last-child::after {
+  display: none;
 }
 
 .timelineMarker {
@@ -135,6 +141,7 @@
   border-radius: 50%;
   background-color: var(--bg-primary);
   border: 2px solid var(--accent-primary);
+  z-index: 2;
 }
 
 .timelinePeriod {
@@ -181,6 +188,8 @@
   border-radius: var(--radius-sm);
   text-align: center;
   transition: border-color var(--transition-fast), background-color var(--transition-fast);
+  position: relative;
+  overflow: hidden;
 }
 
 .hobbyCard:hover {
@@ -191,17 +200,206 @@
 .hobbyIcon {
   font-size: 1.5rem;
   margin-bottom: var(--space-xs);
+  position: relative;
+  z-index: 3;
+  display: inline-block;
+  transition: transform var(--transition-fast);
 }
 
 .hobbyName {
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-primary);
+  position: relative;
+  z-index: 3;
+}
+
+/* Formula 1 Card Animations */
+.f1Card .hobbyIcon {
+  animation: carEngineRumble 0.2s linear infinite;
+}
+
+.f1Card:hover .hobbyIcon {
+  animation: carZoom 1s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+}
+
+@keyframes carEngineRumble {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-0.5px) rotate(0.2deg); }
+}
+
+@keyframes carZoom {
+  0% {
+    transform: translateX(-35px) scale(0.85);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(35px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* Music Card Animations */
+.musicCard::before, .musicCard::after {
+  content: '';
+  position: absolute;
+  font-size: 0.8rem;
+  opacity: 0;
+  pointer-events: none;
+  bottom: 45%;
+  z-index: 2;
+}
+
+.musicCard::before {
+  content: '🎵';
+  left: 20%;
+  animation: floatNote1 2.4s ease-in-out infinite;
+}
+
+.musicCard::after {
+  content: '🎶';
+  right: 20%;
+  animation: floatNote2 2.4s ease-in-out infinite 1.2s;
+}
+
+.musicCard:hover .hobbyIcon {
+  animation: beatNod 0.6s ease-in-out infinite;
+}
+
+@keyframes beatNod {
+  0%, 100% { transform: scale(1) translateY(0); }
+  50% { transform: scale(1.12) translateY(-4px); }
+}
+
+@keyframes floatNote1 {
+  0% {
+    transform: translate(0, 0) scale(0.5) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.8;
+  }
+  80% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(-10px, -24px) scale(1) rotate(-15deg);
+    opacity: 0;
+  }
+}
+
+@keyframes floatNote2 {
+  0% {
+    transform: translate(0, 0) scale(0.5) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.8;
+  }
+  80% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate(10px, -24px) scale(1) rotate(15deg);
+    opacity: 0;
+  }
+}
+
+/* Game Card Animations */
+.gameCard::before {
+  content: '';
+  position: absolute;
+  top: 35%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.5);
+  width: 28px;
+  height: 28px;
+  background-color: var(--accent-subtle);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gameCard:hover::before {
+  animation: clickPulse 1.2s ease-out infinite;
+}
+
+.gameCard:hover .hobbyIcon {
+  animation: gameFloat 1.2s ease-in-out infinite;
+}
+
+@keyframes gameFloat {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-4px) rotate(-8deg);
+  }
+  75% {
+    transform: translateY(-2px) rotate(8deg);
+  }
+}
+
+@keyframes clickPulse {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.6);
+    opacity: 0;
+  }
 }
 
 @media (max-width: 992px) {
   .grid {
     grid-template-columns: 1fr;
     gap: var(--space-xl);
+  }
+}
+
+@media (max-width: 576px) {
+  .hobbiesGrid {
+    grid-template-columns: 1fr;
+    gap: var(--space-xs);
+  }
+
+  .hobbyCard {
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: var(--space-md);
+    padding: var(--space-sm) var(--space-md);
+    text-align: left;
+  }
+
+  .hobbyIcon {
+    margin-bottom: 0;
+  }
+
+  .f1Card:hover .hobbyIcon {
+    animation: carEngineRumble 0.15s linear infinite;
+  }
+
+  .musicCard::before {
+    left: 8%;
+    bottom: 30%;
+  }
+
+  .musicCard::after {
+    left: 14%;
+    bottom: 30%;
+  }
+
+  .gameCard::before {
+    top: 50%;
+    left: 12%;
   }
 }

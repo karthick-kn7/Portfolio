@@ -26,36 +26,36 @@
   --transition-normal: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 
-  /* New Coolors Sage Swatch Palette (#CBE2AC, #F3F8DA, #D8E8C2, #A7C085, #85A563) */
-  --bg-primary: #F3F8DA;      /* Light cream-mint body background */
-  --bg-secondary: #D8E8C2;    /* Light sage green for alternating sections */
-  --bg-tertiary: #F3F8DA;     /* Soft cream-mint for cards / inner components */
-  --bg-glass: rgba(243, 248, 218, 0.85); /* Glassy cream-mint backdrop */
+  /* New integrated Mint & Sage Green Swatch Palette (#E7F5DC, #CFE1B9, #728156) */
+  --bg-primary: #E7F5DC;      /* Light Mint/Cream Green body background */
+  --bg-secondary: #CFE1B9;    /* Soft Pastel Green/Sage section backdrop */
+  --bg-tertiary: #FFFFFF;     /* Pure White for card / inner component backgrounds */
+  --bg-glass: rgba(231, 245, 220, 0.85); /* Glassy Light Mint/Cream backdrop */
   
-  --text-primary: #243318;    /* Deep forest green for high contrast text */
-  --text-secondary: #3C4E2A;  /* Darker sage green for body text */
-  --text-muted: #5C7444;      /* Medium-dark sage for labels and dates */
-  --text-light: #85A563;      /* Swatched dark sage for secondary indicators */
+  --text-primary: #2A3A19;    /* Very dark olive green for headings and active titles */
+  --text-secondary: #3B4C29;  /* Dark forest-olive for crisp, readable body text */
+  --text-muted: #728156;      /* Deep olive/sage for meta labels and dates */
+  --text-light: #88976C;      /* Medium olive/sage for secondary highlights */
 
-  --accent-primary: #85A563;  /* Dark sage primary accent */
-  --accent-secondary: #A7C085;/* Medium sage secondary accent */
-  --accent-subtle: #E7F0CE;   /* Soft cream-mint hover background tint */
+  --accent-primary: #728156;  /* Deep olive/sage primary accent */
+  --accent-secondary: #98A77C;/* Muted olive/sage secondary accent */
+  --accent-subtle: #DCEAD0;   /* Soft mint-cream background hover tint */
   
-  --border-color: #CBE2AC;    /* Medium-light sage border */
-  --border-accent: #A7C085;   /* Medium sage accent border */
+  --border-color: #CFE1B9;    /* Soft pastel green/sage border */
+  --border-accent: #728156;   /* Deep olive/sage accent border */
   
-  /* Cohesive green-tinted shadows */
-  --shadow-sm: 0 1px 3px rgba(133, 165, 99, 0.05);
-  --shadow-md: 0 8px 24px rgba(133, 165, 99, 0.06), 0 2px 4px rgba(133, 165, 99, 0.02);
-  --shadow-lg: 0 24px 48px rgba(133, 165, 99, 0.08);
-  --shadow-glass: inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 4px 20px rgba(133, 165, 99, 0.03);
+  /* Cohesive soft green-tinted shadows */
+  --shadow-sm: 0 1px 3px rgba(114, 129, 86, 0.03);
+  --shadow-md: 0 8px 24px rgba(114, 129, 86, 0.05), 0 2px 4px rgba(114, 129, 86, 0.01);
+  --shadow-lg: 0 24px 48px rgba(114, 129, 86, 0.08);
+  --shadow-glass: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 4px 20px rgba(114, 129, 86, 0.02);
 
-  --focus-ring: rgba(133, 165, 99, 0.4);
+  --focus-ring: rgba(114, 129, 86, 0.3);
 
   /* Glassy quote card variables */
-  --bg-glass-card: linear-gradient(135deg, rgba(243, 248, 218, 0.6) 0%, rgba(216, 232, 194, 0.3) 100%);
-  --border-glass-card: 1px solid rgba(255, 255, 255, 0.6);
-  --shadow-glass-card: 0 8px 32px 0 rgba(133, 165, 99, 0.1), inset 0 0 16px rgba(255, 255, 255, 0.4);
-  --border-glass-card-hover: rgba(133, 165, 99, 0.4);
-  --shadow-glass-card-hover: 0 12px 40px 0 rgba(133, 165, 99, 0.2), inset 0 0 24px rgba(255, 255, 255, 0.6);
+  --bg-glass-card: linear-gradient(135deg, rgba(255, 255, 255, 0.6) 0%, rgba(231, 245, 220, 0.3) 100%);
+  --border-glass-card: 1px solid rgba(114, 129, 86, 0.15);
+  --shadow-glass-card: 0 8px 32px 0 rgba(114, 129, 86, 0.05), inset 0 0 16px rgba(255, 255, 255, 0.4);
+  --border-glass-card-hover: rgba(114, 129, 86, 0.35);
+  --shadow-glass-card-hover: 0 12px 40px 0 rgba(114, 129, 86, 0.1), inset 0 0 24px rgba(255, 255, 255, 0.6);
 }

@@ -1,17 +1,22 @@
 import React, { useState } from 'react';
 import { Modal } from '../Common/Modal';
+import tnsicMockup from '../../assets/tnsic_mockup.jpg';
+import campusGuideMockup from '../../assets/campus_guide_mockup.png';
+import auctionMockup from '../../assets/auction_mockup.png';
+import expenseTrackerMockup from '../../assets/expense_tracker_mockup.png';
 import styles from './Projects.module.css';
 
 interface Project {
   id: string;
   title: string;
-  category: 'web' | 'fullstack' | 'design';
+  category: 'web' | 'fullstack' | 'design' | 'mobile';
   subtitle: string;
   timeline: string;
   tech: string[];
   externalUrl?: string;
   description: string;
   caseStudy: React.ReactNode;
+  image: string;
 }
 
 export const Projects: React.FC = () => {
@@ -27,6 +32,7 @@ export const Projects: React.FC = () => {
       tech: ['Figma'],
       externalUrl: 'bit.ly/TNSIC-redesign',
       description: 'Complete UI/UX redesign of the official commission portal, optimizing sitemap, reading hierarchy, and user accessibility.',
+      image: tnsicMockup,
       caseStudy: (
         <>
           <p>
@@ -49,6 +55,36 @@ export const Projects: React.FC = () => {
       )
     },
     {
+      id: 'smart-campus-guide',
+      title: 'Smart Campus Guide',
+      category: 'mobile',
+      subtitle: 'Mobile Navigation & Information App',
+      timeline: 'Apr 2026',
+      tech: ['Android Studio', 'Java', 'SQLite'],
+      description: 'An Android application built to help students navigate campus facilities, browse schedules, locate classrooms, and access university announcements.',
+      image: campusGuideMockup,
+      caseStudy: (
+        <>
+          <p>
+            <strong>The Problem:</strong> Freshmen and campus visitors frequently struggle to locate specific academic departments, labs, exam centers, or utility halls in large college campuses, leading to delays and confusion.
+          </p>
+          <p>
+            <strong>The Solution:</strong> 
+            I built <strong>Smart Campus Guide</strong>, a lightweight native Android application in <strong>Android Studio</strong> using <strong>Java</strong>. The app provides user-friendly floor maps, directory search listings, and an offline-capable room navigation guide.
+          </p>
+          <p>
+            <strong>Database & Features:</strong>
+            The app utilizes an embedded <strong>SQLite database</strong> to query room mappings and faculty schedules instantly without requiring active internet connectivity. A local notifications receiver notifies students of upcoming class slots and urgent announcements.
+          </p>
+          <ul>
+            <li>Created interactive offline campus directory with classroom search indexing.</li>
+            <li>Implemented custom SQLite queries for instant, zero-latency room lookup.</li>
+            <li>Designed a responsive, tab-based native user interface matching Material Design guides.</li>
+          </ul>
+        </>
+      )
+    },
+    {
       id: 'auction-system',
       title: 'Online Auction System',
       category: 'fullstack',
@@ -56,6 +92,7 @@ export const Projects: React.FC = () => {
       timeline: 'Dec 2025',
       tech: ['MongoDB', 'Express.js', 'React.js', 'Node.js'],
       description: 'An online auction platform featuring secure user authentication, bids logging, and database transaction validations.',
+      image: auctionMockup,
       caseStudy: (
         <>
           <p>
@@ -85,6 +122,7 @@ export const Projects: React.FC = () => {
       timeline: 'Feb 2025',
       tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB'],
       description: 'A full-stack financial ledger application for tracking income and expense categories built using the MERN stack with Express.js APIs.',
+      image: expenseTrackerMockup,
       caseStudy: (
         <>
           <p>
@@ -115,26 +153,32 @@ export const Projects: React.FC = () => {
           <h2>Projects</h2>
         </div>
 
-        {/* Projects Asymmetric Grid */}
+        {/* Projects Grid */}
         <div className={styles.grid}>
-          {projects.map((project, index) => {
-            // Give the first card a distinct spanning class in desktop
-            const isLargeCard = index === 0;
-            return (
+          {projects.map((project) => (
+            <div 
+              key={project.id}
+              className={styles.card}
+              onClick={() => setSelectedProject(project)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setSelectedProject(project);
+                }
+              }}
+              aria-label={`View case study for ${project.title}`}
+            >
+              {/* Card Background image and Dark Overlay */}
               <div 
-                key={project.id}
-                className={`${styles.card} ${isLargeCard ? styles.cardFeatured : ''}`}
-                onClick={() => setSelectedProject(project)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' || e.key === ' ') {
-                    e.preventDefault();
-                    setSelectedProject(project);
-                  }
-                }}
-                aria-label={`View case study for ${project.title}`}
-              >
+                className={styles.cardBg} 
+                style={{ backgroundImage: `url(${project.image})` }}
+              />
+              <div className={styles.cardOverlay} />
+
+              {/* Card Content overlays */}
+              <div className={styles.cardContent}>
                 <div className={styles.cardHeader}>
                   <span className={`${styles.cardCategory} mono`}>{project.category}</span>
                   <span className={`${styles.cardTimeline} mono`}>{project.timeline}</span>
@@ -157,8 +201,8 @@ export const Projects: React.FC = () => {
                   </span>
                 </div>
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
 
         {/* Project Modal details */}
