@@ -88,58 +88,60 @@ export const Projects: React.FC = () => {
       id: 'auction-system',
       title: 'Online Auction System',
       category: 'fullstack',
-      subtitle: 'MERN Stack Auction Portal',
+      subtitle: 'Web Application',
       timeline: 'Dec 2025',
-      tech: ['MongoDB', 'Express.js', 'React.js', 'Node.js'],
-      description: 'An online auction platform featuring secure user authentication, bids logging, and database transaction validations.',
+      tech: ['HTML', 'CSS', 'JavaScript', 'MySQL'],
+      description: 'Developed an Online Auction System using HTML, CSS, JavaScript, and MySQL, featuring responsive pages for user registration, login, product listings, and bidding. Implemented form validation, managed data with MySQL, and delivered a simple, user-friendly interface for an improved user experience.',
       image: auctionMockup,
       caseStudy: (
         <>
           <p>
-            <strong>The Problem:</strong> Web auction systems require strict user validation, preventing unauthorized bids, double bidding, or anonymous bid manipulations on active listing entries.
+            <strong>The Problem:</strong> Creating a lightweight, responsive online auction platform that coordinates user registration, product listings, and bid management securely without heavy framework overhead.
           </p>
           <p>
-            <strong>The Solution:</strong> 
-            I built a secure web portal using the <strong>MERN stack</strong>. On the backend, I utilized <strong>Express.js</strong> and <strong>Node.js</strong> to construct a RESTful API. To handle user registration and bid validation safely, I implemented token-based user authentication, ensuring only logged-in and verified users can bid.
+            <strong>Frontend Implementation:</strong>
+            I built responsive interface pages for user registration, login, product listings, and bidding using <strong>HTML</strong>, <strong>CSS</strong>, and <strong>JavaScript</strong>. Client-side form validations check inputs to guarantee safe and structured user actions.
           </p>
           <p>
-            <strong>Database Design:</strong>
-            The application uses <strong>MongoDB</strong> to store user profiles, auction listings, and encrypted bidding records, employing mongoose schema middleware to validate bid amounts against listing reserves before updating database entries.
+            <strong>Relational Data Design:</strong>
+            I designed and managed relational database schemas with <strong>MySQL</strong> to log active listings and bidding records securely, optimizing data retrieval processes.
           </p>
           <ul>
-            <li>Implemented secure token-based user authentication using Express.js middleware.</li>
-            <li>Designed protected REST routes in Express.js to authorize bids and listing creation.</li>
-            <li>Utilized MongoDB transaction sessions to handle concurrent bid writes atomically.</li>
+            <li>Developed responsive pages for user registration, login, product listings, and bidding.</li>
+            <li>Implemented form validation for secure client-side user operations.</li>
+            <li>Managed listing data and bidding logs using relational MySQL databases.</li>
+            <li>Delivered a simple, user-friendly interface for an improved user experience.</li>
           </ul>
         </>
       )
     },
     {
       id: 'expense-tracker',
-      title: 'Expense Tracker Dashboard',
+      title: 'Expense Tracker',
       category: 'web',
-      subtitle: 'Full Stack MERN Application',
+      subtitle: 'Responsive Financial Tracker',
       timeline: 'Feb 2025',
-      tech: ['React.js', 'Node.js', 'Express.js', 'MongoDB'],
-      description: 'A full-stack financial ledger application for tracking income and expense categories built using the MERN stack with Express.js APIs.',
+      tech: ['HTML', 'CSS', 'JavaScript', 'MySQL'],
+      description: 'Worked as a UI/UX Designer and Frontend Developer to build a Real-Time Expense Tracker using HTML, CSS, JavaScript, and MySQL, achieving 95% UI design accuracy through responsive interfaces, interactive dashboards, intuitive navigation, and efficient transaction management.',
       image: expenseTrackerMockup,
       caseStudy: (
         <>
           <p>
-            <strong>The Problem:</strong> Tracking financial transactions requires robust input validation, secure user sessions, clean record management, and safe database storage. Setting up a reliable RESTful API to handle ledger updates concurrently without data leaks is key.
+            <strong>The Problem:</strong> Designing and developing a financial ledger that offers high visual precision, intuitive navigation, and real-time transaction updates using vanilla web technologies.
           </p>
           <p>
-            <strong>The Implementation:</strong>
-            I built a full-stack transaction ledger where users can log, categorize, and track their expenses and savings. The frontend was built using React to provide a clean, tabular, and responsive interface for financial entries.
+            <strong>UI/UX Design:</strong>
+            As a UI/UX Designer and Frontend Developer, I structured the application layout from scratch, achieving a <strong>95% UI design accuracy</strong> through pixel-perfect styling using <strong>HTML</strong> and <strong>CSS</strong>.
           </p>
           <p>
-            <strong>Backend API Design:</strong>
-            I developed a RESTful API using <strong>Express.js</strong> and <strong>Node.js</strong> to handle ledger updates, secure database operations, and category management. The API leverages <strong>Express.js Router</strong> to separate transaction endpoints, implementing schema-based validations and middleware chains to sanitize user inputs before writing to the <strong>MongoDB</strong> database.
+            <strong>Interactive Frontend:</strong>
+            Coded responsive interfaces featuring interactive dashboards and intuitive navigation using <strong>JavaScript</strong> to manage ledger states and ledger entries dynamically.
           </p>
           <ul>
-            <li>Developed structured RESTful endpoints using Express.js routers.</li>
-            <li>Implemented Express validation middleware for strict input sanitization and error handling.</li>
-            <li>Designed clean, tabular ledger interfaces to filter and browse historical records.</li>
+            <li>Worked as a UI/UX Designer and Frontend Developer to design high-fidelity layouts.</li>
+            <li>Achieved 95% UI design accuracy using clean HTML and CSS styles.</li>
+            <li>Coded responsive interfaces with interactive dashboards and intuitive navigation.</li>
+            <li>Integrated efficient client-side transaction management and ledger updates.</li>
           </ul>
         </>
       )

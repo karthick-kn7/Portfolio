@@ -26,8 +26,9 @@ export const About: React.FC = () => {
 
   const hobbies = [
     { name: 'Watching Formula 1', icon: '🏎️', type: 'f1' },
-    { name: 'Listening to music', icon: '🎧', type: 'music' },
-    { name: 'Playing E-sports', icon: '🎮', type: 'game' }
+    { name: 'Badminton', icon: '🏸', type: 'badminton' },
+    { name: 'Dancing', icon: '🕺', type: 'dancing' },
+    { name: 'Drawing', icon: '🎨', type: 'drawing' }
   ];
 
   return (
@@ -41,16 +42,16 @@ export const About: React.FC = () => {
           {/* Left Column: Narrative Bio */}
           <div className={styles.leftCol}>
             <p className={styles.lead}>
-              Hi, I'm Karthick K N, a Computer Science & Engineering student with a passion for software development, full stack engineering, and user-centric design.
+              Hi, I'm Karthick K N, a Computer Science & Engineering student with a passion for software development, frontend engineering, and user-centric design.
             </p>
             <p>
-              I am currently pursuing my Bachelor of Engineering (B.E) in Computer Science (2023 - 2027). Throughout my academic journey, I have developed a strong foundation in core computer science subjects (like Java and C) and frontend development frameworks like React.
+              I am currently pursuing my Bachelor of Engineering (B.E) in Computer Science (2023 - 2027). Throughout my academic journey, I have developed a strong foundation in core computer science subjects (like Java) and frontend development using HTML, CSS, and JavaScript.
             </p>
             <p>
-              My coding journey focuses on building practical tools that improve usability, ranging from UI/UX redesigns of public agency websites to containerized expense tracking platforms. I love finding creative solutions to daily problems, automating tasks using n8n, and designing with Figma.
+              My coding journey focuses on building practical tools that improve usability, ranging from UI/UX redesigns of portals to responsive expense trackers and online auction web applications. I love finding creative solutions to daily problems, automating tasks using n8n, and designing with Figma.
             </p>
             <p>
-              When I am not coding, you can find me watching Formula 1, listening to music, or playing competitive e-sports.
+              When I am not coding, you can find me watching Formula 1, playing badminton, dancing, or drawing.
             </p>
 
             <div className={styles.softSkillsWrapper}>
@@ -103,7 +104,10 @@ export const About: React.FC = () => {
                   <div 
                     key={index} 
                     className={`${styles.hobbyCard} ${
-                      hobby.type === 'f1' ? styles.f1Card : hobby.type === 'music' ? styles.musicCard : styles.gameCard
+                      hobby.type === 'f1' ? styles.f1Card 
+                      : hobby.type === 'badminton' ? styles.badmintonCard 
+                      : hobby.type === 'dancing' ? styles.dancingCard
+                      : styles.drawingCard
                     }`}
                   >
                     <span className={styles.hobbyIcon}>{hobby.icon}</span>

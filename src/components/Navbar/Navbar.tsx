@@ -71,8 +71,8 @@ export const Navbar: React.FC = () => {
 
   const triggerResumeDownload = () => {
     const link = document.createElement('a');
-    link.href = '/resume.pdf';
-    link.download = 'Karthick_K_N_Resume.pdf';
+    link.href = '/Karthick K N.pdf';
+    link.download = 'Karthick K N.pdf';
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

@@ -1,6 +1,12 @@
-import React from 'react';
-import { Calendar, Briefcase, Award, Cpu, Code, Settings, PenTool, GitBranch, Layout, Play } from 'lucide-react';
+import React, { useState } from 'react';
+import { Calendar, Briefcase, Award, Cpu, Code, Settings, PenTool, GitBranch, Layout, Play, Database } from 'lucide-react';
+import { Modal } from '../Common/Modal';
 import styles from './Experience.module.css';
+
+import figmaCertificate from '../../assets/figma_certificate.jpg';
+import awsCertificate from '../../assets/aws_certificate.png';
+import deepLearningCertificate from '../../assets/deep_learning_certificate.png';
+import nlpCertificate from '../../assets/nlp_certificate.png';
 
 interface Internship {
   role: string;
@@ -12,6 +18,7 @@ interface Internship {
 interface Certification {
   title: string;
   issuer: string;
+  image: string;
 }
 
 interface SkillItem {
@@ -28,6 +35,8 @@ interface SkillCategory {
 }
 
 export const Experience: React.FC = () => {
+  const [selectedCert, setSelectedCert] = useState<Certification | null>(null);
+
   const internships: Internship[] = [
     {
       role: 'Java Developer Intern',
@@ -44,9 +53,8 @@ export const Experience: React.FC = () => {
       company: 'Nexus Info',
       period: 'Dec 2024 - Feb 2025',
       points: [
-        'Built interactive web platforms using React and Node.js.',
-        'Coded responsive user interfaces in React, ensuring seamless component integrations with RESTful APIs.',
-        'Strengthened backend server development, user authorization flows, and database query optimizations.'
+        'Worked as a Frontend Developer, building responsive and user-friendly web interfaces using HTML, CSS, and JavaScript.',
+        'Implemented interactive features, improved website usability, and enhanced practical knowledge of frontend development, debugging, and cross-browser compatibility.'
       ]
     }
   ];
@@ -54,15 +62,23 @@ export const Experience: React.FC = () => {
   const certifications: Certification[] = [
     {
       title: 'Mastering Figma Beginner to Expert',
-      issuer: 'Guvi Geek Networks'
+      issuer: 'Guvi Geek Networks',
+      image: figmaCertificate
     },
     {
       title: 'AWS Academy Cloud Foundations',
-      issuer: 'AWS Academy'
+      issuer: 'AWS Academy',
+      image: awsCertificate
     },
     {
-      title: 'Introduction to Natural Language Processing & Deep Learning',
-      issuer: 'Infosys Springboard'
+      title: 'Introduction to Deep Learning',
+      issuer: 'Infosys Springboard',
+      image: deepLearningCertificate
+    },
+    {
+      title: 'Introduction to Natural Language Processing',
+      issuer: 'Infosys Springboard',
+      image: nlpCertificate
     }
   ];
 
@@ -78,12 +94,9 @@ export const Experience: React.FC = () => {
       ]
     },
     {
-      name: 'Frameworks / Libraries',
-      icon: <Cpu size={16} />,
+      name: 'Databases',
+      icon: <Database size={16} />,
       items: [
-        { name: 'React.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg' },
-        { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg' },
-        { name: 'Express.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg', invertInDark: true },
         { name: 'MongoDB', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg' },
         { name: 'MySQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg' }
       ]
@@ -157,7 +170,20 @@ export const Experience: React.FC = () => {
               </h3>
               <div className={styles.certList}>
                 {certifications.map((cert, index) => (
-                  <div key={index} className={styles.certCard}>
+                  <div 
+                    key={index} 
+                    className={styles.certCard}
+                    onClick={() => setSelectedCert(cert)}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setSelectedCert(cert);
+                      }
+                    }}
+                    aria-label={`View ${cert.title} Certificate`}
+                  >
                     <h4 className={styles.certTitle}>{cert.title}</h4>
                     <p className={styles.certIssuer}>{cert.issuer}</p>
                   </div>
@@ -208,6 +234,24 @@ export const Experience: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Certificate Viewer Modal */}
+      {selectedCert && (
+        <Modal
+          isOpen={!!selectedCert}
+          onClose={() => setSelectedCert(null)}
+          title={selectedCert.title}
+          subtitle={selectedCert.issuer}
+        >
+          <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', overflow: 'hidden', borderRadius: '8px', padding: '10px', background: '#fcfdfa' }}>
+            <img 
+              src={selectedCert.image} 
+              alt={`${selectedCert.title} Certificate`} 
+              style={{ width: '100%', height: 'auto', maxHeight: '70vh', objectFit: 'contain', borderRadius: '4px', boxShadow: '0 2px 8px rgba(0,0,0,0.1)' }} 
+            />
+          </div>
+        </Modal>
+      )}
     </section>
   );
 };

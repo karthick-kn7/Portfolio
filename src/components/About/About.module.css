@@ -245,115 +245,153 @@
   }
 }
 
-/* Music Card Animations */
-.musicCard::before, .musicCard::after {
-  content: '';
+/* Badminton Card Animations */
+.badmintonCard::after {
+  content: '🏸';
   position: absolute;
   font-size: 0.8rem;
   opacity: 0;
   pointer-events: none;
   bottom: 45%;
+  right: 15%;
   z-index: 2;
+  transition: opacity 0.2s ease;
 }
 
-.musicCard::before {
-  content: '🎵';
-  left: 20%;
-  animation: floatNote1 2.4s ease-in-out infinite;
+.badmintonCard:hover::after {
+  animation: playBadminton 1.2s ease-in-out infinite;
 }
 
-.musicCard::after {
-  content: '🎶';
-  right: 20%;
-  animation: floatNote2 2.4s ease-in-out infinite 1.2s;
+.badmintonCard:hover .hobbyIcon {
+  animation: swingRacket 0.6s ease-in-out infinite;
 }
 
-.musicCard:hover .hobbyIcon {
-  animation: beatNod 0.6s ease-in-out infinite;
+@keyframes swingRacket {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-25deg) translate(-2px, -2px); }
 }
 
-@keyframes beatNod {
-  0%, 100% { transform: scale(1) translateY(0); }
-  50% { transform: scale(1.12) translateY(-4px); }
-}
-
-@keyframes floatNote1 {
+@keyframes playBadminton {
   0% {
-    transform: translate(0, 0) scale(0.5) rotate(0deg);
+    transform: translate(25px, -15px) scale(0.6) rotate(180deg);
     opacity: 0;
   }
-  20% {
-    opacity: 0.8;
+  15% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-12px, 4px) scale(0.8) rotate(90deg);
+    opacity: 1;
   }
   80% {
-    opacity: 0.8;
+    opacity: 1;
   }
   100% {
-    transform: translate(-10px, -24px) scale(1) rotate(-15deg);
+    transform: translate(25px, -15px) scale(0.6) rotate(0deg);
     opacity: 0;
   }
 }
 
-@keyframes floatNote2 {
-  0% {
-    transform: translate(0, 0) scale(0.5) rotate(0deg);
-    opacity: 0;
-  }
-  20% {
-    opacity: 0.8;
-  }
-  80% {
-    opacity: 0.8;
-  }
-  100% {
-    transform: translate(10px, -24px) scale(1) rotate(15deg);
-    opacity: 0;
-  }
-}
-
-/* Game Card Animations */
-.gameCard::before {
+/* Dancing Card Animations */
+.dancingCard::before {
   content: '';
   position: absolute;
-  top: 35%;
+  top: 30%;
   left: 50%;
-  transform: translate(-50%, -50%) scale(0.5);
-  width: 28px;
-  height: 28px;
-  background-color: var(--accent-subtle);
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  background: radial-gradient(circle, rgba(238,174,202,0.5) 0%, rgba(148,187,233,0) 70%);
   border-radius: 50%;
   opacity: 0;
   pointer-events: none;
   z-index: 1;
 }
 
-.gameCard:hover::before {
-  animation: clickPulse 1.2s ease-out infinite;
+.dancingCard:hover::before {
+  animation: discoLights 1.6s linear infinite;
 }
 
-.gameCard:hover .hobbyIcon {
-  animation: gameFloat 1.2s ease-in-out infinite;
+.dancingCard:hover .hobbyIcon {
+  animation: danceStep 0.8s ease-in-out infinite;
 }
 
-@keyframes gameFloat {
+@keyframes discoLights {
   0%, 100% {
-    transform: translateY(0) rotate(0deg);
+    background: radial-gradient(circle, rgba(238,174,202,0.6) 0%, rgba(148,187,233,0) 70%);
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+  33% {
+    background: radial-gradient(circle, rgba(148,233,187,0.6) 0%, rgba(148,187,233,0) 70%);
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  66% {
+    background: radial-gradient(circle, rgba(233,230,148,0.6) 0%, rgba(148,187,233,0) 70%);
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+}
+
+@keyframes danceStep {
+  0%, 100% {
+    transform: translateY(0) scaleX(1) rotate(0deg);
   }
   25% {
-    transform: translateY(-4px) rotate(-8deg);
+    transform: translateY(-5px) scaleX(0.9) rotate(-12deg);
+  }
+  50% {
+    transform: translateY(0) scaleX(1) rotate(0deg);
   }
   75% {
-    transform: translateY(-2px) rotate(8deg);
+    transform: translateY(-5px) scaleX(0.9) rotate(12deg);
   }
 }
 
-@keyframes clickPulse {
+/* Drawing Card Animations */
+.drawingCard::after {
+  content: '🖌️';
+  position: absolute;
+  font-size: 0.8rem;
+  opacity: 0;
+  pointer-events: none;
+  bottom: 45%;
+  left: 15%;
+  z-index: 2;
+  transition: opacity 0.2s ease;
+}
+
+.drawingCard:hover::after {
+  animation: paintStroke 1.2s ease-in-out infinite;
+}
+
+.drawingCard:hover .hobbyIcon {
+  animation: paletteTilt 0.8s ease-in-out infinite;
+}
+
+@keyframes paletteTilt {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(15deg) scale(1.08); }
+}
+
+@keyframes paintStroke {
   0% {
-    transform: translate(-50%, -50%) scale(0.4);
-    opacity: 0.7;
+    transform: translate(-10px, 10px) scale(0.6) rotate(-45deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  50% {
+    transform: translate(25px, -5px) scale(0.8) rotate(15deg);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
   }
   100% {
-    transform: translate(-50%, -50%) scale(1.6);
+    transform: translate(35px, -10px) scale(0.6) rotate(45deg);
     opacity: 0;
   }
 }
@@ -388,18 +426,20 @@
     animation: carEngineRumble 0.15s linear infinite;
   }
 
-  .musicCard::before {
-    left: 8%;
-    bottom: 30%;
+  .badmintonCard::after {
+    left: 15%;
+    bottom: 25%;
+    right: auto;
   }
 
-  .musicCard::after {
-    left: 14%;
-    bottom: 30%;
-  }
-
-  .gameCard::before {
+  .dancingCard::before {
     top: 50%;
     left: 12%;
+  }
+
+  .drawingCard::after {
+    left: 15%;
+    bottom: 25%;
+    right: auto;
   }
 }
